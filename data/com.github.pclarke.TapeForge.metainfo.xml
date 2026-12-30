@@ -19,6 +19,11 @@
   </description>
   <launchable type="desktop-id">com.github.pclarke.TapeForge.desktop</launchable>
   <releases>
+    <release version="0.2.1" date="2026-12-30">
+      <description>
+        <p>Sharp tapes convert again on systems with NumPy 1, such as Ubuntu 24.04.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-30">
       <description>
         <p>Checks for, downloads and installs new versions from the About window or with tapeforge update.</p>
