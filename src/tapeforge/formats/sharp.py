@@ -28,7 +28,7 @@ def read(data, options):
     def section(body, gap, mark):
         signal.symbols([0] * gap + [1] * mark + [0] * mark + [1], table)
         bits = all_bits(body)
-        framed = np.insert(all_bits(body + int(bits.sum() & 0xFFFF).to_bytes(2, "big")).reshape(-1, 8), 0, 1, axis=1)
+        framed = np.insert(all_bits(body + (int(bits.sum()) & 0xFFFF).to_bytes(2, "big")).reshape(-1, 8), 0, 1, axis=1)
         copy = [*framed.ravel(), 1]
         signal.symbols(copy + [0] * 256 + copy, table)
         signal.silence(1.8)
