@@ -251,3 +251,7 @@ Set the version in `src/tapeforge/__init__.py`, add it to the releases in
 `data/com.github.pclarke.TapeForge.metainfo.xml`, commit, then push a tag such as
 `v0.1.0`. The release workflow runs the tests, builds the package and publishes it.
 `packaging/build-deb.sh` builds the package by hand.
+
+## Licence
+
+Tape Forge is released under the [MIT Licence](LICENSE).

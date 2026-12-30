@@ -27,7 +27,7 @@ install -D -m 0644 "${project}/data/${app}.metainfo.xml" "${share}/metainfo/${ap
 icon="icons/hicolor/scalable/apps/${app}.svg"
 install -D -m 0644 "${project}/src/tapeforge/${icon}" "${share}/${icon}"
 install -D -m 0644 "${project}/docs/computers.md" "${share}/doc/tapeforge/computers.md"
-echo "Copyright 2026 Pete Clarke" > "${share}/doc/tapeforge/copyright"
+install -D -m 0644 "${project}/LICENSE" "${share}/doc/tapeforge/copyright"
 
 install -d "${root}/DEBIAN"
 install -m 0755 "${project}/packaging/postinst" "${root}/DEBIAN/postinst"

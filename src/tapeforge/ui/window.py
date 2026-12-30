@@ -8,7 +8,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
-from .. import __version__, output  # noqa: E402
+from .. import HOMEPAGE, __version__, output  # noqa: E402
 from ..convert import Options, Recording, cassette, clock, load, write  # noqa: E402
 from ..formats import SUFFIXES  # noqa: E402
 from ..machines import MACHINES, connection  # noqa: E402
@@ -543,7 +543,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.guide.present()
 
     def show_about(self):
-        Adw.AboutDialog(application_name=NAME, version=__version__, application_icon=APPLICATION_ID, developer_name="Pete Clarke",
+        Adw.AboutDialog(application_name=NAME, version=__version__, application_icon=APPLICATION_ID,
+                        developer_name="Pete Clarke", copyright="© 2026 Pete Clarke", license_type=Gtk.License.MIT_X11,
+                        website=HOMEPAGE, issue_url=f"{HOMEPAGE}/issues",
                         comments="Turns 8-bit tape images into audio for a real cassette").present(self)
 
     def _close_requested(self, _window):

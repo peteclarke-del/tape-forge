@@ -4,7 +4,7 @@
   <name>Tape Forge</name>
   <summary>Turn 8-bit tape images into audio for a real cassette</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>LicenseRef-proprietary</project_license>
+  <project_license>MIT</project_license>
   <developer id="github.com.peteclarke-del">
     <name>Pete Clarke</name>
   </developer>
