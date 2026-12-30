@@ -246,8 +246,27 @@ Atari tape for a turbo recorder, which needs the same recorder to load.
 | `tapeforge play --tone -d usb game.uef` | Plays the level tone for that tape. |
 | `tapeforge play -d usb game.uef` | Plays the tape into the deck. |
 | `tapeforge play --to computer game.tap` | Says how to connect and load, waits for Enter, then plays. |
+| `tapeforge update` | Installs the newest version; with `--check` it only looks. |
 
 `tapeforge convert --help` and `tapeforge play --help` list every option.
+
+## Updating
+
+![The About window with an update to install](images/update.png)
+
+Open About Tape Forge from the main menu and press Check for Application Updates. Nothing is
+sent to GitHub until you do.
+
+1. If there is a newer version, press the Update button. A question shows what is new in it.
+2. Press Download and Install. The package is checked against the checksum published with it.
+3. Enter your password when the system asks for it.
+4. Press Restart Tape Forge.
+
+You can close the About window meanwhile. Stop ends the download, but not an installation that has begun.
+An update cannot be installed while a tape is being recorded or played.
+
+If the system cannot install the package, the message gives a command to do it in a terminal. A copy that
+was not installed from the package opens the release page instead.
 
 ## Keyboard Shortcuts
 

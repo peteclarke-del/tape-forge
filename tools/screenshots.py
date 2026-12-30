@@ -25,6 +25,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Graphene, Gtk  # noqa: E402
 
+from tapeforge import __version__, update  # noqa: E402
 from tapeforge.ui import guide, window  # noqa: E402
 
 
@@ -138,6 +139,12 @@ def shoot(application, camera):
     opened("Tapes/Star Miner.prg")
     win.set_focus(None)
     camera.take("commodore", win)
+
+    win.updater.release = update.Release("9.0.0", "", url="package", sums="sums")
+    win.updater.phase, win.updater.message = "available", f"Tape Forge 9.0.0 is available. You have {__version__}."
+    win.show_about()
+    camera.take("update", win)
+    win.about.force_close()
 
     book = guide.Guide(win)
     book.present()

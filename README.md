@@ -53,8 +53,17 @@ install it:
 It adds Tape Forge to the applications menu and the `tapeforge` command, and brings
 in what it needs. `sudo apt remove tapeforge` takes it off again.
 
-Without installing, `./run.sh` runs it from the source tree and takes the same
-arguments as `tapeforge`.
+### Updating
+
+Open About Tape Forge from the main menu and press Check for Application Updates, or run
+`tapeforge update` (`--check` only looks). It downloads the package from the latest
+release, checks it against `SHA256SUMS` and installs it with `apt-get` through
+`pkexec`, which asks for your password. GitHub is not contacted until you ask.
+Version 0.1.0 has no updater: install the newer package over it.
+
+### From the source tree
+
+`./run.sh` runs it without installing and takes the same arguments as `tapeforge`.
 
 ## The window
 
@@ -183,6 +192,7 @@ A file over 64 MB, or a tape of over three hours, is taken to be damaged.
 | `play` | plays tapes into a deck or a computer |
 | `computers` | lists the computers, their names for `-m`, and their files |
 | `outputs` | lists where a deck or a computer can be connected |
+| `update` | installs the newest release; `--check` only looks |
 | `gui` | opens the window; also the default |
 
 `info`, `convert` and `play` take:
@@ -226,6 +236,7 @@ sample forward, so long tapes do not drift. Playing goes through the same render
 | `src/tapeforge/signal.py`, `render.py` | the pulses, and the audio made from them |
 | `src/tapeforge/convert.py` | recognising, loading and writing a tape |
 | `src/tapeforge/output.py` | playing through PipeWire |
+| `src/tapeforge/update.py` | updating from the latest release |
 | `src/tapeforge/cli.py`, `ui/` | the command line and the window |
 | `src/tapeforge/guide/` | the User Guide and its pictures |
 | `tools/screenshots.py` | takes the pictures again, after a change to the window |
@@ -251,6 +262,9 @@ Set the version in `src/tapeforge/__init__.py`, add it to the releases in
 `data/com.github.pclarke.TapeForge.metainfo.xml`, commit, then push a tag such as
 `v0.1.0`. The release workflow runs the tests, builds the package and publishes it.
 `packaging/build-deb.sh` builds the package by hand.
+
+Installed copies update from the release marked as latest. They look for a tag of
+the form `vX.Y.Z`, the package under the name `build-deb.sh` gives it, and `SHA256SUMS`.
 
 ## Licence
 

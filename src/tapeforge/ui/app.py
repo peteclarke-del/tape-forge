@@ -1,5 +1,6 @@
 """The application."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -12,9 +13,12 @@ from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 from .window import APPLICATION_ID, MainWindow  # noqa: E402
 
 ICONS = Path(__file__).resolve().parent.parent / "icons"
+INSTALLED = "/usr/bin/tapeforge"
 
 
 class Application(Adw.Application):
+    restart = False  # set after an update
+
     def __init__(self):
         super().__init__(application_id=APPLICATION_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
         self.set_accels_for_action("window.close", ["<Control>q"])
@@ -39,7 +43,11 @@ class Application(Adw.Application):
 
 
 def main(path=None):
-    return Application().run([sys.argv[0], *([str(path)] if path else [])])
+    application = Application()
+    code = application.run([sys.argv[0], *([str(path)] if path else [])])
+    if application.restart:
+        os.execv(INSTALLED, [INSTALLED, "gui"])
+    return code
 
 
 def run():

@@ -5,7 +5,7 @@ import signal
 import sys
 from pathlib import Path
 
-from . import __version__, output
+from . import __version__, output, update
 from .convert import Options, Recording, cassette, clock, load, write
 from .errors import TapeError
 from .formats import suffixes_for
@@ -66,6 +66,8 @@ def parser():
     convert.add_argument("-f", "--force", action="store_true", help="replace an existing WAV file")
     convert.add_argument("--rate", type=int, choices=(44100, 48000, 96000), default=44100,
                          help="samples a second (default 44100)")
+    newer = commands.add_parser("update", help="install the newest release from GitHub")
+    newer.add_argument("--check", action="store_true", help="only say whether there is one")
     window = commands.add_parser("gui", help="open the window (the default)")
     window.add_argument("files", nargs="?", type=Path)
     return top
@@ -152,6 +154,22 @@ def list_computers():
         print(f"{machine.key:<12}{machine.name:<34}{' '.join(suffixes_for(machine.key))}")
 
 
+def update_application(check_only):
+    release = update.check()
+    if release is None:
+        print(f"Tape Forge {__version__} is the newest version.")
+        return
+    print(f"Tape Forge {release.version} is available; you have {__version__}.")
+    if check_only:
+        print(release.page)
+    elif not release.installable:
+        raise TapeError(f"This copy cannot update itself; see {release.page}")
+    else:
+        print("Downloading and installing it")
+        update.install(update.download(release))
+        print(f"Installed Tape Forge {release.version}.")
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
     if args.command in (None, "gui"):
@@ -164,12 +182,18 @@ def main(argv=None):
     if args.command == "computers":
         list_computers()
         return 0
-    if args.command == "outputs":
+    if args.command in ("outputs", "update"):
         try:
-            list_outputs()
+            if args.command == "update":
+                update_application(args.check)
+            else:
+                list_outputs()
         except TapeError as error:
             print(f"tapeforge: {error}", file=sys.stderr)
             return 1
+        except KeyboardInterrupt:
+            print("Stopped", file=sys.stderr)
+            return 130
         return 0
     signal.signal(signal.SIGTERM, signal.default_int_handler)  # so that the volume is put back
     try:

@@ -21,6 +21,8 @@ share="${root}/usr/share"
     while IFS= read -r -d '' file; do
         install -D -m 0644 "${project}/src/${file}" "${root}/usr/lib/tapeforge/${file}"
     done
+# The updater asks a newer release for the file of this name.
+echo "tapeforge_{version}_all.deb" > "${root}/usr/lib/tapeforge/package-target"
 install -D -m 0755 "${project}/packaging/tapeforge" "${root}/usr/bin/tapeforge"
 install -D -m 0644 "${project}/data/${app}.desktop" "${share}/applications/${app}.desktop"
 install -D -m 0644 "${project}/data/${app}.metainfo.xml" "${share}/metainfo/${app}.metainfo.xml"
@@ -44,7 +46,7 @@ Architecture: all
 Installed-Size: $(du -sk "${root}/usr" | cut -f1)
 Maintainer: Pete Clarke <peteclarke-del@users.noreply.github.com>
 Depends: python3 (>= 3.11), python3-numpy
-Recommends: python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.6), pipewire-bin
+Recommends: python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.6), pipewire-bin, pkexec
 Homepage: https://github.com/peteclarke-del/tape-forge
 Description: Turn 8-bit tape images into audio for a real cassette
  Tape Forge turns a tape image for an 8-bit computer into a WAV file for

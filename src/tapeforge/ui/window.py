@@ -14,8 +14,8 @@ from ..formats import SUFFIXES  # noqa: E402
 from ..machines import MACHINES, connection  # noqa: E402
 from .guide import Guide  # noqa: E402
 from .job import Job  # noqa: E402
+from .updater import NAME, Updater, add_to  # noqa: E402
 
-NAME = "Tape Forge"
 APPLICATION_ID = "com.github.pclarke.TapeForge"
 KEYS = tuple(MACHINES)
 RATES = (44100, 48000, 96000)
@@ -74,7 +74,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.set_size_request(400, 420)
         self.path, self.tape, self.problem = None, None, ""
         self.job, self.saved, self.dialog, self._closing = None, None, None, False
-        self.guide = None
+        self.guide, self.about, self.updater = None, None, Updater(self)
         self._serial, self._delay, self.bauds = 0, 0, ()
         self.wanted, self.ntsc = None, None  # what the user chose, over what the image says
         self.outputs, self._output_job, self._filling, self._inhibited = [], None, False, 0
@@ -543,12 +543,16 @@ class MainWindow(Adw.ApplicationWindow):
         self.guide.present()
 
     def show_about(self):
-        Adw.AboutDialog(application_name=NAME, version=__version__, application_icon=APPLICATION_ID,
-                        developer_name="Pete Clarke", copyright="© 2026 Pete Clarke", license_type=Gtk.License.MIT_X11,
-                        website=HOMEPAGE, issue_url=f"{HOMEPAGE}/issues",
-                        comments="Turns 8-bit tape images into audio for a real cassette").present(self)
+        self.about = Adw.AboutDialog(
+            application_name=NAME, version=__version__, application_icon=APPLICATION_ID,
+            developer_name="Pete Clarke", copyright="© 2026 Pete Clarke", license_type=Gtk.License.MIT_X11,
+            website=HOMEPAGE, issue_url=f"{HOMEPAGE}/issues",
+            comments="Turns 8-bit tape images into audio for a real cassette")
+        add_to(self.about, self.updater)
+        self.about.present(self)
 
     def _close_requested(self, _window):
+        self.updater.stop()
         if not self.job:
             if self._looking:
                 GLib.source_remove(self._looking)

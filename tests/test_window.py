@@ -20,6 +20,8 @@ except (ImportError, ValueError):
     pytest.skip("GTK 4 and libadwaita are not installed", allow_module_level=True)
 from gi.repository import Adw, Gtk  # noqa: E402
 
+from github import github, pkexec  # noqa: E402,F401
+
 SHOTS = os.environ.get("WINDOW_SHOTS")
 HEADER = b"\x00\x00HELLO     " + struct.pack("<HHH", 600, 10, 600)
 BLOCKS = [block + bytes([0]) for block in (HEADER, b"\xff" + bytes(600))]
@@ -347,3 +349,61 @@ def test_stopping_a_tape(deck, win, tap):
     win.stop()
     settle(lambda: win.job is None, 3)
     assert win.stack.get_visible_child_name() == "start"
+
+
+def about(win, *labels):
+    """Open About and press the update button through each label in turn."""
+    win.show_about()
+    settle(lambda: win.updater.controls.get_mapped())
+    for label in labels:
+        settle(lambda: win.updater.controls.button.get_label() == label)
+        win.updater.controls.button.emit("clicked")
+    return win.updater
+
+
+def test_updating(github, pkexec, win):
+    updater = about(win, "Check for Application Updates", "Update to 9.0.0")
+    assert "Reads more tapes." in updater.dialog.get_body()
+    assert not any(path.endswith(".deb") for path in github.asked)
+    updater.dialog.emit("response::update", "update")
+    settle(lambda: updater.phase == "installed")
+    assert "install --yes" in pkexec.log.read_text()
+    assert updater.controls.button.get_label() == "Restart Tape Forge"
+    updater.dialog.force_close()
+    shot("updated")
+
+
+def test_an_update_goes_on_when_about_is_closed(github, pkexec, win):
+    updater = about(win, "Check for Application Updates", "Update to 9.0.0")
+    updater.install()
+    updater.dialog.force_close()
+    win.about.force_close()
+    settle(lambda: updater.phase == "installed")
+    assert updater.dialog.get_heading() == "Update installed"
+    updater.dialog.force_close()
+
+
+def test_a_closed_password_prompt_leaves_the_update_on_offer(github, pkexec, win):
+    pkexec(126)
+    updater = about(win, "Check for Application Updates", "Update to 9.0.0")
+    updater.install()
+    settle(lambda: "nothing was installed" in updater.message)
+    assert updater.controls.button.get_label() == "Update to 9.0.0"
+
+
+def test_no_update(github, win):
+    github.release("v0.0.1")
+    updater = about(win, "Check for Application Updates")
+    settle(lambda: "newest version" in updater.message)
+    github.files.clear()
+    updater.check()
+    settle(lambda: updater.phase == "failed")
+    assert "no release" in updater.controls.status.get_label()
+
+
+def test_a_copy_from_source_is_sent_to_the_release_page(github, win):
+    from tapeforge import update
+    update.TARGET.unlink()
+    updater = about(win, "Check for Application Updates")
+    settle(lambda: updater.phase == "available")
+    assert updater.controls.button.get_label() == "Open the Release Page"
