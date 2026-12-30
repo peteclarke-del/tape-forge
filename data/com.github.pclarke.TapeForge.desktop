@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tape Forge
+GenericName=Cassette Maker
+Comment=Turn 8-bit tape images into audio for a real cassette
+Exec=tapeforge gui %f
+Icon=com.github.pclarke.TapeForge
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=cassette;tape;retro;spectrum;commodore;atari;msx;wav;
+StartupNotify=true

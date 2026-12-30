@@ -1,0 +1,15 @@
+#!/bin/sh
+# Runs the copy in /usr/lib/tapeforge with the system's Python.
+
+# A Snap-packaged editor's terminal hands down GTK paths of its own.
+case "${GTK_PATH:-}:${GTK_EXE_PREFIX:-}" in
+    *:/snap/*|/snap/*:*)
+        unset GTK_PATH GTK_EXE_PREFIX GTK_IM_MODULE_FILE
+        unset GDK_PIXBUF_MODULE_FILE GDK_PIXBUF_MODULEDIR
+        unset GIO_MODULE_DIR GSETTINGS_SCHEMA_DIR LOCPATH
+        unset XDG_DATA_HOME XDG_DATA_DIRS
+        ;;
+esac
+
+# -I keeps the current folder off the module path.
+exec /usr/bin/python3 -I -c "import sys; sys.path.insert(0, '/usr/lib/tapeforge'); sys.argv[0] = 'tapeforge'; from tapeforge.cli import main; sys.exit(main())" "$@"

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Tape Forge</title>
+  <!-- A cassette, still glowing, on an anvil. -->
+  <defs>
+    <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e66100"/>
+      <stop offset="0.6" stop-color="#ff7800"/>
+      <stop offset="1" stop-color="#ffbe6f"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#77767b"/>
+      <stop offset="0.25" stop-color="#4d4a55"/>
+      <stop offset="1" stop-color="#2b2833"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 80h112v7c-13 1-24 5-28 12-2 5 1 9 7 11v10H33v-10c6-2 9-6 7-11C36 92 24 88 6 87z" fill="url(#iron)"/>
+  <path d="M6 80h112v3H6z" fill="#9a9996"/>
+  <rect x="18" y="12" width="92" height="68" rx="7" fill="#a33b00"/>
+  <rect x="18" y="10" width="92" height="67" rx="7" fill="url(#hot)"/>
+  <rect x="27" y="18" width="74" height="41" rx="4" fill="#fdf6e8"/>
+  <path d="M33 29h8v-5h8v5h6v-5h6v5h6v-5h12v5h8v-5h8" fill="none" stroke="#c64600" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="37" y="35" width="54" height="19" rx="9.5" fill="#3d3846"/>
+  <g fill="#fdf6e8">
+    <circle cx="47" cy="44.5" r="6.5"/>
+    <circle cx="81" cy="44.5" r="6.5"/>
+  </g>
+  <g fill="#3d3846">
+    <circle cx="47" cy="44.5" r="2.5"/>
+    <circle cx="81" cy="44.5" r="2.5"/>
+  </g>
+  <path d="M40 77l5-13h38l5 13z" fill="#c64600"/>
+  <g fill="#fff3d6">
+    <circle cx="54" cy="71" r="2.5"/>
+    <circle cx="74" cy="71" r="2.5"/>
+  </g>
+  <g stroke="#f8c62c" stroke-width="4" stroke-linecap="round">
+    <path d="M12 68L5 63M116 68l7-5M11 54L4 45M117 54l7-9"/>
+  </g>
+</svg>

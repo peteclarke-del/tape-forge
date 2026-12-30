@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tapeforge"
+dynamic = ["version"]
+description = "Turn 8-bit computer tape images into audio for a real cassette"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+
+[project.scripts]
+tapeforge = "tapeforge.cli:main"
+
+[project.gui-scripts]
+tapeforge-gui = "tapeforge.ui.app:run"
+
+[tool.setuptools.dynamic]
+version = { attr = "tapeforge.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tapeforge = ["guide/*.md", "guide/images/*", "icons/hicolor/scalable/apps/*.svg"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

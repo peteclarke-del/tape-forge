@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.github.pclarke.TapeForge</id>
+  <name>Tape Forge</name>
+  <summary>Turn 8-bit tape images into audio for a real cassette</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="github.com.peteclarke-del">
+    <name>Pete Clarke</name>
+  </developer>
+  <url type="homepage">https://github.com/peteclarke-del/tape-forge</url>
+  <description>
+    <p>
+      Turns a tape image for an 8-bit computer into sound that a real cassette can
+      hold and the real computer can load. It saves a WAV file, or plays the tape
+      into a cassette deck or the computer itself. It knows about sixty computers,
+      among them the ZX Spectrum, Commodore 64, BBC Micro, Atari, Amstrad CPC and MSX.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.github.pclarke.TapeForge.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2026-12-30">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

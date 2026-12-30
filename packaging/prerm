@@ -1,0 +1,7 @@
+#!/bin/sh
+# Delete the caches that Python wrote beside the modules, which the package does not own.
+set -e
+
+for cache in /usr/lib/tapeforge/tapeforge/__pycache__ /usr/lib/tapeforge/tapeforge/*/__pycache__; do
+    if [ -d "$cache" ]; then rm -r -- "$cache" || true; fi
+done
